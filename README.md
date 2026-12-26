@@ -102,6 +102,8 @@ The pictures of the board are [at the top of this page](#solar-lorawan-gateway).
 > [!IMPORTANT]
 > The board is designed and checked on a computer only. Nobody has made or tested one. **Have someone qualified review it before you order it.** We advise a bench test of the radio card with an ESP32-S3 development board first.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/lorawan_gateway_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 - **Files:** [`hardware/pcb`](hardware/pcb) is a KiCad 9 project, 100 × 80 mm, two layers. In [`fabrication`](hardware/pcb/fabrication) are the Gerber files, parts list, placement list, schematic and assembly drawing.
 - **On it:** the ESP32-S3 module with Wi-Fi, the socket for the radio card, 3.3 V and 5 V supplies, a 3 A fuse, protection against a reversed battery and against voltage spikes, and switches that turn the card and the 4G board off.
 - **Radio card socket:** order **XUNPU PCIE-52P52H, 5.2 mm high** (LCSC C266899). The common 4.0 mm type does not fit: its side tabs sit 1 mm further in, and the card would lie about 1.5 mm above the board, too close to the parts under it. We compared published footprints and 3D models, not the maker's drawing, so check that first.
