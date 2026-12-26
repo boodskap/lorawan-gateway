@@ -1,4 +1,4 @@
-/* Pins of the gateway's circuit board (hardware/pcb). ESP32-S3-WROOM-1-N16R8.
+/* Pins of the gateway's circuit board (hardware/pcb). ESP32-S3-WROOM-1-N16R2.
  * SPDX-License-Identifier: MIT */
 #pragma once
 

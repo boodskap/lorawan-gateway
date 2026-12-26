@@ -67,7 +67,7 @@ You also need a 4G SIM card with a data plan, a steel pole of 33 to 60 mm, and a
 | **M4 × 20 mm**, stainless, with washers | 4 | Pole holders. Shorter ones hold too few threads, and longer ones press on the plastic toward the battery |
 | Brass melt-in inserts, M3, about 5.7 mm long, for 4 mm holes | 18 | Rim 10, body 4, tray 4 |
 | Brass melt-in inserts, M4, about 8 mm long, for 5.6 mm holes | 4 | Back of the body |
-| M2 screws with nuts | 2 | Far end of the radio card |
+| M2 × 10 mm screws with nuts, and spacers of about 2.7 mm | 2 | Far end of the radio card. The spacers go between card and board, so that the card lies level. Measure the gap first |
 | M3 screws or cable ties | | 4G board and charger on the tray's grid |
 | Silicone cord, soft, 3 mm | 0.8 m | Seal in the lid |
 | Cable gland M16 | 2 | Panel cable, and one spare that must be plugged |
@@ -102,7 +102,10 @@ Use dry **ASA in white or light grey**, a 0.4 mm nozzle, 0.2 mm layers and a clo
 
 - **Files:** [`hardware/pcb`](hardware/pcb) is a KiCad 9 project, 100 × 80 mm, two layers. In [`fabrication`](hardware/pcb/fabrication) are the Gerber files, parts list, placement list, schematic and assembly drawing.
 - **On it:** the ESP32-S3 module with Wi-Fi, the socket for the radio card, 3.3 V and 5 V supplies, a 3 A fuse, protection against a reversed battery and against voltage spikes, and switches that turn the card and the 4G board off.
-- **Measure before you order:** the height of your mini-PCIe socket and radio card. The board expects 2.5 mm of space under the card, and we took that from drawings.
+- **Radio card socket:** order **XUNPU PCIE-52P52H, 5.2 mm high** (LCSC C266899). The common 4.0 mm type does not fit: its side tabs sit 1 mm further in, and the card would lie about 1.5 mm above the board, too close to the parts under it. We compared published footprints and 3D models, not the maker's drawing, so check that first.
+- **Processor:** the parts list names the **N16R2** module, which is rated up to 85 °C. The N16R8 on many development boards has the same pins but is rated only to 65 °C, and it needs [another build option](firmware/README.md#which-module).
+- **Assembly:** let the board maker fit the processor, the USB socket and the card socket. They are hard to solder by hand. The order numbers in the parts list come from LCSC's catalogue. Check each part, its stock and its direction in the maker's preview.
+- **Version 0.2** has 2 mm wide tracks for the battery, the chargers and the 4G board, and narrower pads at the card socket against solder bridges.
 - **Another radio card** of the mini-PCIe kind (for example Elecrow LR1302) may use other pins. Compare its pin list with the schematic first.
 
 ## Wiring
@@ -161,7 +164,7 @@ Fit the glands, the SMA socket with its rubber ring, the air valve and the silic
 
 1. **Set the charger first**, away from the battery: feed it 18 V from a bench supply that is limited to 0.5 A, and set its output to **14.4 V** with a good meter. Set the current to 2 A or less.
 2. Screw the main board to the four tray posts. Fix the 4G board and the charger to the grid. No bare metal of one board may reach another.
-3. Put the radio card in its socket and hold its far end with the two M2 screws. Plug in its antenna cable.
+3. Put the radio card in its socket and hold its far end with the two M2 screws and their spacers. The card must not bend. Plug in its antenna cable.
 4. Put in the SIM card, with its PIN switched off. Stick the 4G antenna flat inside the side wall, away from the boards.
 5. With a meter, check that plus and minus are not joined at `BATTERY 12V` and `SOLAR CHARGER`, then fit the 3 A fuse.
 
@@ -241,6 +244,7 @@ The plug `2nd CHARGER` is ready for a bought windmill of about 10 W or more. It 
 ## Limits and cautions
 
 - **Battery.** Buy a pack from a known maker, with a BMS that stops charging below 0 °C and above its maker's limit. The gateway does not measure the battery's temperature, so this cut-off is needed. We have not simulated how hot the case gets. A failing battery gives off gas that can burn, and the small air valve cannot let much of it out. If the battery is swollen, hot, wet or smells, disconnect the panel if you can do so safely, and keep away. Do not mount the gateway on a wooden wall or next to anything that burns easily.
+- **Heat inside the case has not been simulated or measured.** Sun, the charger and the electronics all warm it. The processor module is rated to 85 °C. Check the ratings of your radio card, 4G board, charger and battery, and measure the temperature inside on a hot day before you leave the gateway alone.
 - **Never transmit without an antenna.** It can destroy the radio card.
 - **Radio rules.** We read India's rule for 865 to 868 MHz (G.S.R. 853(E), 2021) only in summaries. The program therefore stays at 25 mW (16 dBm EIRP) and at most 10% sending time. It works only if you enter the true antenna gain. Above 4 dBi it only receives. Selling it needs type approval. **The channel plan is for India only.** Do not use it in other countries.
 - **Not checked on hardware:** the power table for the radio card comes from Semtech's reference design, the 4G board's start-up differs between makers, and the timing of answers over slow 4G is unproven.

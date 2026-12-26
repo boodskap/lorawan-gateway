@@ -43,7 +43,7 @@ def change(folder, name, new_name, models, silk=lambda x1, y1, x2, y2: True, cou
 # 0.3 mm holes under the module in place of 0.2 mm, which cheap makers charge extra for; nothing printed beyond the board's edge
 change("RF_Module", "ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1_0.3mm", None, silk=lambda *p: min(p[1], p[3]) > -6, swap=[("(drill 0.2)", "(drill 0.3)")])
 # only the socket itself counts as occupied: flat resistors may lie under the card
-change("Connector_PCBEdge", "BUS_PCI_Express_Mini_Full", "LoRaWAN_card_miniPCIe", ["miniPCIe_socket.step", "LoRaWAN_card.step"], court=(-16.3, -5.6, 16.3, 5.6))
+change("Connector_PCBEdge", "BUS_PCI_Express_Mini_Full", "LoRaWAN_card_miniPCIe", ["miniPCIe_socket.step", "LoRaWAN_card.step"], court=(-16.3, -5.6, 16.3, 5.6), swap=[("(size 0.6 2)", "(size 0.4 2)")])   # 0.4 mm leaves more room against solder bridges
 change("Connector_USB", "USB_C_Receptacle_HRO_TYPE-C-31-M-12", "USB_C_edge", ["USB_C.step"], silk=lambda *p: False)
 change("Connector_JST", "JST_VH_B2P-VH-B_1x02_P3.96mm_Vertical", "JST_VH_2pin", ["VH_2pin.step"])
 
@@ -51,8 +51,8 @@ import cadquery as cq
 C = lambda r, g, b: cq.Color(r / 255, g / 255, b / 255)
 BLACK, METAL, GOLD, WHITE = C(22, 24, 28), C(196, 199, 204), C(214, 176, 70), C(235, 236, 238)
 def box(x1, y1, z1, x2, y2, z2): return cq.Workplane("XY").box(x2 - x1, y2 - y1, z2 - z1, centered=False).translate((x1, y1, z1))
-D3 = lib / "3d"; GAP = 2.5     # (est) from our board to the card's underside, with a socket 4.0 mm high
-a = cq.Assembly(name="Socket"); a.add(box(-15, -3.4, 0, 15, 4.2, 4.0).cut(box(-13.2, 0, GAP - .1, 13.2, 5, GAP + 1.1)), color=BLACK); a.export(str(D3 / "miniPCIe_socket.step"))
+D3 = lib / "3d"; GAP = 2.7     # from our board to the card's underside: the slot's floor is 2.6 mm high in the published model of the 5.2 mm socket
+a = cq.Assembly(name="Socket"); a.add(box(-15, -3.4, 0, 15, 4.2, 5.2).cut(box(-13.2, 0, GAP - .1, 13.2, 5, GAP + 1.1)), color=BLACK); a.export(str(D3 / "miniPCIe_socket.step"))
 card = box(-15, 4.3, GAP, 15, 51, GAP + 1).union(box(-12.9, .4, GAP, 12.9, 4.3, GAP + 1))
 for x in (-12.1, 12.1): card = card.cut(cq.Workplane("XY").circle(1.3).extrude(10).translate((x, 48.05, 0)))
 a = cq.Assembly(name="Radio card"); a.add(card, color=BLACK); a.add(box(-14.2, 5.5, GAP + 1, 14.2, 44, GAP + 3), color=METAL)   # shield (est)

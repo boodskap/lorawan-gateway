@@ -1,9 +1,19 @@
 # Firmware
 
-ESP-IDF 5.5.1 for the ESP32-S3-WROOM-1-N16R8.
+ESP-IDF 5.5.1 for the ESP32-S3-WROOM-1-N16R2.
 
     idf.py build                    # the settings are in sdkconfig.defaults
     idf.py -p PORT flash monitor
+
+## Which module
+
+The circuit board uses the **N16R2** module (16 MB flash, 2 MB PSRAM), which is rated up to 85 °C. Many development boards carry the **N16R8**, whose memory is connected in another way. With the normal build it restarts again and again. Use this for it:
+
+    idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.n16r8" build
+
+Delete `sdkconfig` and `build` when you change from one to the other. Both builds compile. Neither has run on a board.
+
+## Tests
 
 Tests of the logic run on a computer, without the board:
 

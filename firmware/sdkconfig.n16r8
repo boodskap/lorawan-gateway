@@ -1,0 +1,4 @@
+# Add this for a module or development board with ESP32-S3-WROOM-1-N16R8 (8 MB PSRAM, rated only to 65 C):
+#   idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.n16r8" build
+CONFIG_SPIRAM_MODE_QUAD=n
+CONFIG_SPIRAM_MODE_OCT=y
