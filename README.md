@@ -30,7 +30,7 @@ The Boodskap [sensors](https://github.com/boodskap/lora-receiver#sensors-that-wo
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Circuit board](#circuit-board) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Setting it up](#setting-it-up) · [The light](#the-light) · [Power](#power) · [Windmill](#adding-a-windmill) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Circuit board](#circuit-board) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Setting it up](#setting-it-up) · [The light](#the-light) · [Power](#power) · [Windmill](#adding-a-windmill) · [Limits](#limits-and-cautions) · [Packaging](#packaging) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -249,6 +249,12 @@ The plug `2nd CHARGER` is ready for a bought windmill of about 10 W or more. It 
 - **Security.** The set-up Wi-Fi works only after someone presses the button inside the case. The server key and the Wi-Fi password are stored in the chip without encryption, so somebody who steals the gateway can read them. Delete its API key if that happens.
 - **Children.** Small screws and the battery are not for children.
 
+## Packaging
+
+![The open box from above, with the solar LoRaWAN gateway and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 345 x 340 x 200 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 This design is free to take and improve. What we would do next:
@@ -283,6 +289,7 @@ This design is free to take and improve. What we would do next:
 | [`firmware`](firmware) | The program for the ESP32-S3, with [its own guide](firmware/README.md) |
 | [`hardware`](hardware) | STL, 3MF and STEP files, the circuit board, and the design's source with its strength tests |
 | [`docs`](docs) | Wiring diagram and pictures |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
