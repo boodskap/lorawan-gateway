@@ -4,6 +4,10 @@ An eight-channel LoRaWAN gateway that you can print and build yourself. It recei
 
 ![A closed, light-colored case under a solar panel](docs/images/hero.png)
 
+![Top and bottom of the main board](docs/images/pcb.png)
+
+![The main board with its parts](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is an untested proof of concept. The program compiles and its logic is tested on a computer, and the strength of the case is only calculated. **Nothing has been built, run on a real board, connected to a server or put outdoors yet.** Have someone qualified review the circuit board before you order it, and the battery, the mast and the earthing before you use them. Never mount it above a place where people walk, sit or park, and never near a power line. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
@@ -93,9 +97,7 @@ Use dry **ASA in white or light grey**, a 0.4 mm nozzle, 0.2 mm layers and a clo
 
 ## Circuit board
 
-![Top and bottom of the main board](docs/images/pcb.png)
-
-![The main board with its parts](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#solar-lorawan-gateway).
 
 > [!IMPORTANT]
 > The board is designed and checked on a computer only. Nobody has made or tested one. **Have someone qualified review it before you order it.** We advise a bench test of the radio card with an ESP32-S3 development board first.
