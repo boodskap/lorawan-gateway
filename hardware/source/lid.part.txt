@@ -1,0 +1,62 @@
+partdown 3
+part "Lid" {
+  material "ASA"
+  color "#e9e6df"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  use tub = part("tub.part")
+  param thick = 6 mm in 5..8 mm "Thickness"
+  param skirt = 7 mm in 5..8 mm "Skirt over the seam"
+  param cord = 3 mm in 2.5..4 mm "Seal: silicone cord"
+  let w = tub.in_w
+  let h = tub.in_h
+  let out = tub.rim + 3 mm
+
+  // Drawn face down: z = 0 is the outside, as it lies on the printer
+  sketch plate_plan on xy { outline = rect(w + 2 * out, h + 2 * out, corner: 7 mm + out) }
+  plate = extrude(plate_plan, thick)
+  soft_edge = chamfer(edges(plate.bottom, plate.sides), 1.5 mm)
+
+  // A skirt that keeps rain off the seam
+  sketch skirt_plan on plate.top {
+    a = rect(w + 2 * out, h + 2 * out, corner: 7 mm + out)
+    b = rect(w + 2 * tub.rim + 1.2 mm, h + 2 * tub.rim + 1.2 mm, corner: 7 mm + tub.rim + 0.6 mm)
+    outline = a - b
+  }
+  skirt_wall = extrude(skirt_plan, skirt)
+
+  // Groove for the seal
+  sketch groove_plan on xy(thick) {
+    a = rect(w + 2 * 5.2 mm, h + 2 * 5.2 mm, corner: 12.2 mm)
+    b = rect(w + 2 * 1.8 mm, h + 2 * 1.8 mm, corner: 8.8 mm)
+    outline = a - b
+  }
+  groove = cut(groove_plan, depth: cord * 0.73)
+
+  // Ribs against bending
+  sketch rib_plan on xy(thick - 1 mm) {
+    long = repeat(rect(w - 12 mm, 3 mm), at: [[0, -45 mm], [0, 0], [0, 45 mm]])
+    short = repeat(rect(3 mm, h - 12 mm), at: [[-48 mm, 0], [0, 0], [48 mm, 0]])
+    outline = long + short
+  }
+  ribs = extrude(rib_plan, 5 mm)
+
+  let ds = 8 mm
+  let cx = w / 2 - 7 mm + 15 mm * cos(45 deg)
+  let cz = h / 2 - 7 mm + 15 mm * cos(45 deg)
+  screw_holes = hole(plate.bottom, at: [[-cx, -cz], [cx, -cz], [-cx, cz], [cx, cz], [-w / 2 - ds, 0], [w / 2 + ds, 0], [-33 mm, -h / 2 - ds], [33 mm, -h / 2 - ds], [-33 mm, h / 2 + ds], [33 mm, h / 2 + ds]], d: 3.5 mm)
+
+  // Radio waves, pressed into the front
+  sketch waves_plan on plate.bottom {
+    dot = circle(d: 9 mm, center: [0, -26 mm])
+    ring_1 = stroke([-14 mm, -12 mm], arc([14 mm, -12 mm], through: [0, -6 mm]), width: 4 mm)
+    ring_2 = stroke([-24 mm, -2 mm], arc([24 mm, -2 mm], through: [0, 8 mm]), width: 4 mm)
+    ring_3 = stroke([-34 mm, 8 mm], arc([34 mm, 8 mm], through: [0, 22 mm]), width: 4 mm)
+  }
+  waves = cut(waves_plan, depth: 0.8 mm)
+
+  frame screw_seats = axis(screw_holes, at: plate.bottom)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

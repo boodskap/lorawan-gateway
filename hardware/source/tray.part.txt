@@ -1,0 +1,46 @@
+partdown 3
+part "Tray" {
+  material "ASA"
+  color "#2f8f83"
+  made by print(walls: 3, infill: 30)
+  or made by print, material "PETG"
+
+  use tub = part("tub.part")
+  param thick = 3 mm in 2.4..5 mm "Thickness"
+  param shelf_z = 71 mm in 69..90 mm "Height of the shelf over the battery"
+  param post_h = 6 mm in 5..10 mm "Height of the board's posts"
+  let y0 = tub.back + 10 mm
+
+  // The plate that carries the boards
+  sketch plate_plan on xz(y0) { outline = rect(185 mm, 93 mm, center: [0, shelf_z + 46.5 mm], corner: [0, 0, 6 mm, 6 mm]) }
+  plate = extrude(plate_plan, thick)
+
+  // A closed shelf between the battery and the boards, open only where the cables pass
+  sketch shelf_plan on xy(shelf_z) {
+    all = rect(185 mm, 88 mm, center: [0, -y0 - 44 mm], corner: 3 mm)
+    cables = rect(40 mm, 72 mm, center: [84 mm, -y0 - 56 mm], corner: 3 mm)
+    outline = all - cables
+  }
+  shelf = extrude(shelf_plan, thick)
+  // The plate stays square to the shelf
+  brace_left = rib([[0 - y0 - 30 mm, shelf_z + 1 mm], [0 - y0 - 1 mm, shelf_z + 30 mm]], on: yz(-91.3 mm), thickness: 2.4 mm)
+  brace_mid = rib([[0 - y0 - 30 mm, shelf_z + 1 mm], [0 - y0 - 1 mm, shelf_z + 30 mm]], on: yz(14 mm), thickness: 2.4 mm)
+
+  // Four posts for the main board, with brass threads
+  let bx = -39 mm
+  let bz = 118 mm
+  let board_holes = [[bx - 46 mm, bz + 36 mm], [bx - 46.3 mm, bz - 8 mm], [bx + 13 mm, bz + 36 mm], [bx + 46 mm, bz - 28 mm]]
+  sketch post_plan on plate.front { posts = repeat(circle(d: 8 mm), at: board_holes) }
+  posts = extrude(post_plan, post_h)
+  board_threads = hole(posts.end.near([bx + 46 mm, 0 - y0 - thick - post_h, bz - 28 mm]), at: board_holes, d: 4 mm, depth: 7 mm)
+
+  // A grid of holes: any 4G board and charger board fits, with M3 screws or cable ties
+  grid_holes = hole(plate.front, at: grid(center: [47 mm, 119 mm], count: [6, 7], step: [10 mm, 10 mm]), d: 3.3 mm)
+  screws = hole(plate.front, at: [[-84 mm, 162 mm], [84 mm, 162 mm], [20 mm, 81 mm], [84 mm, 81 mm]], d: 3.4 mm)
+
+  frame print_bed = place(plate.back, at: [0, shelf_z + 46.5 mm])
+  frame seat = place(origin: [0, -y0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame board_seat = place(origin: [bx, -y0 - thick - post_h, bz], z: [0, -1, 0], x: [1, 0, 0])
+  frame lte_seat = place(origin: [47 mm, -y0 - thick - 5 mm, 139 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame charger_seat = place(origin: [47 mm, -y0 - thick - 5 mm, 98 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

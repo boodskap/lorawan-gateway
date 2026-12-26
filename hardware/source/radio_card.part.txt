@@ -1,0 +1,12 @@
+partdown 3
+part "Radio card" {
+  bought
+  mass 15 g
+  color "#c4c7cc"
+  // rough: mini-PCIe card, 30 x 51 mm
+  sketch plan on xy { outline = rect(30 mm, 50.6 mm) }
+  card = extrude(plan, 1 mm)
+  sketch can_plan on card.top { can = rect(28 mm, 38 mm, center: [0, -2 mm]) }
+  can = extrude(can_plan, 2 mm)
+  frame seat = place(card.bottom, at: [0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Steel band" {
+  bought
+  mass 40 g
+  color "#d5d8db"
+  designation "Stainless hose clamp, 12 mm wide, for 60 to 100 mm"
+  // rough: drawn as a loop, for a 48 mm pole
+  sketch plan on xy {
+    loop = path([-32 mm, 31.94 mm], arc([32 mm, 31.94 mm], through: [0, 15.94 mm]), line([32 mm, 47 mm]), line([25 mm, 56 mm]), arc([-25 mm, 56 mm], through: [0, 81 mm]), line([-32 mm, 47 mm]))
+    outline = loop - offset(loop, -0.8 mm)
+  }
+  band = extrude(plan, 12 mm)
+  frame seat = place(origin: [0, 0, 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

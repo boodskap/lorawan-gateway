@@ -1,0 +1,21 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Gateway set-up</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:34rem;margin:0 auto;padding:1rem;color:#1c2733;background:#f5f7f8}h1{font-size:1.4rem;margin:.5rem 0}
+h2{font-size:1.05rem;margin:1.5rem 0 .3rem}label{display:block;margin:.8rem 0}input,select,textarea{display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem;border:1px solid #9aa7b2;border-radius:6px;background:#fff;color:inherit}
+input[type=checkbox]{display:inline;width:auto;margin-right:.5rem}textarea{font:12px monospace;height:5rem}small{color:#4c5b68;display:block}button{font:inherit;padding:.7rem 1.4rem;border:0;border-radius:6px;background:#0b6b57;color:#fff;margin:1rem 0}
+code{font-size:1.05rem}p.box{background:#fff;border-radius:8px;padding:.7rem 1rem}</style>
+<h1>LoRaWAN gateway</h1><p class=box>Gateway EUI: <code id=eui></code><br><small id=info></small></p>
+<form method=post action=/save><h2>Internet</h2>
+<label>Use<select name=link><option value=0>4G, and Wi-Fi if 4G fails<option value=1>Wi-Fi, and 4G if Wi-Fi fails<option value=2>Only 4G<option value=3>Only Wi-Fi</select></label>
+<label>4G access point name (APN)<input name=apn maxlength=63 autocapitalize=none><small>From the SIM card's company, for example airtelgprs.com or jionet. The SIM's PIN must be switched off.</small></label>
+<label>Wi-Fi name<input name=ssid maxlength=32></label><label>Wi-Fi password<input name=pass type=password maxlength=63><small>Leave empty to keep the saved one.</small></label>
+<h2>LoRaWAN server</h2><label>Kind<select name=server id=sv><option value=0>The Things Network<option value=1>ChirpStack</select></label>
+<label>Address<input name=host maxlength=99 autocapitalize=none required><small>For India on The Things Network: eu1.cloud.thethings.network</small></label>
+<label>Port<input name=port type=number min=1 max=65535 required><small>8887 for The Things Network. ChirpStack often uses 3001.</small></label>
+<label>API key<input name=key type=password maxlength=290 autocapitalize=none><small>Leave empty to keep the saved one. Needed for The Things Network.</small></label>
+<label><input type=checkbox name=tls value=1>Encrypted connection (needed for The Things Network)</label>
+<details><summary>Certificates for a private ChirpStack server</summary><label>Certificate authority<textarea name=ca></textarea></label><label>Gateway certificate<textarea name=cert></textarea></label><label>Gateway key<textarea name=certkey></textarea></label><label><input type=checkbox name=clear value=1>Delete the saved certificates</label></details>
+<h2>Antenna</h2><label>Gain in dBi<input name=dbi type=number min=0 max=12 required><small>Printed on the antenna. The gateway lowers its power to stay at 25 mW. With more than 4 dBi it can only receive.</small></label>
+<div id=otabox><h2>Updates</h2><label>Address of the update file<input name=ota maxlength=199 autocapitalize=none placeholder="https://"><small>Empty: no updates.</small></label></div>
+<button>Save and restart</button></form>
+<script>fetch('/state').then(r=>r.json()).then(s=>{eui.textContent=s.eui;info.textContent=s.info;otabox.hidden=!s.otaok;for(const k in s){const e=document.forms[0].elements[k];if(e){if(e.type=='checkbox')e.checked=!!s[k];else e.value=s[k]}}});
+sv.onchange=()=>{const f=document.forms[0].elements;if(sv.value=='0'){f.host.value='eu1.cloud.thethings.network';f.port.value=8887;f.tls.checked=true}else{f.host.value='';f.port.value=3001}}</script></html>

@@ -1,0 +1,33 @@
+partdown 3
+part "Pole holder" {
+  material "ASA"
+  color "#2f8f83"
+  made by print(walls: 6, infill: 50)
+  or made by print, material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param tall = 42 mm in 36..50 mm "Height"
+  param ear = 11 mm in 8..13 mm "Thickness at the screws"
+  param web = 22 mm in 18..28 mm "Bottom of the V, from the case"
+  param reach = 46 mm in 40..54 mm "Length"
+  param band = 14 mm in 10..18 mm "Slot for the steel band"
+
+  // V for poles of 33 to 60 mm, flat back against the case
+  sketch profile on xy {
+    base = rect(98 mm, ear, center: [0, ear / 2], corner: [0, 0, 2 mm, 2 mm])
+    body = polygon([[-30 mm, 0], [30 mm, 0], [30 mm, reach], [reach - web, reach], [0, web], [web - reach, reach], [-30 mm, reach]])
+    outline = round(base + body, 1.5 mm)
+  }
+  body = extrude(profile, tall)
+  // The steel band lies in a curved slot, so that it presses evenly
+  // why: a straight slot loaded the plastic at two edges, and it was too weak there
+  param band_r = 40 mm in 36..46 mm "Curve of the band"
+  let pole_y = web + 34 mm
+  sketch slot_plan on xy(tall / 2) { ring = circle(r: band_r + 1.8 mm, center: [0, pole_y]) - circle(r: band_r - 1.8 mm, center: [0, pole_y]) }
+  slot = cut(slot_plan, depth: band, both: true)
+  sketch screw_plan on xz(-ear - 1 mm) { holes = repeat(circle(d: 4.5 mm), at: [[-38 mm, tall / 2], [38 mm, tall / 2]]) }
+  screws = cut(screw_plan)
+
+  frame print_bed = place(body.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, tall / 2], z: [0, -1, 0], x: [1, 0, 0])
+}

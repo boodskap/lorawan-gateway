@@ -1,0 +1,15 @@
+{"title":"Try it","about":"Gusts pull and push the case on its pole","show":"world","result":"simulated","format":"4.159","physics":8,
+ "place":"garden",
+ "design":{"at":[0,0,"1500 mm"],"fixed":true},
+ "floor":{"z":0},
+ "materials":{},
+ "props":{
+  "mast":{"at":[0,"56 mm",0],"fixed":true,"shapes":[{"cylinder":["48 mm","1476 mm"],"at":[0,0,"738 mm"],"color":"#aab0b5","finish":"metal"},{"cylinder":["48 mm","340 mm"],"at":[0,0,"2026 mm"],"color":"#aab0b5","finish":"metal"}]},
+  "panel":{"at":[0,"40 mm","2230 mm"],"turn":["15 deg",0,0],"fixed":true,"shapes":[{"box":["440 mm","350 mm","18 mm"],"color":"#1d2f4f","finish":"gloss"},{"box":["450 mm","360 mm","12 mm"],"at":[0,0,"-6 mm"],"color":"#c8ccd0","finish":"metal"}]},
+  "antenna":{"at":["45 mm","56 mm","2010 mm"],"fixed":true,"shapes":[{"cylinder":["20 mm","600 mm"],"at":["190 mm",0,"300 mm"],"color":"#f1f1ee"},{"box":["200 mm","14 mm","14 mm"],"at":["100 mm",0,"30 mm"],"color":"#aab0b5","finish":"metal"}]}
+ },
+ "camera":{"from":["-32 deg","6 deg"],"at":[0,0,"1750 mm"],"span":"1500 mm"},
+ "scenes":[{"title":"A strong gust","duration":"6 s","expect":["design stays upright"],
+  "steps":[
+   {"t":"1 s","for":"1 s","push":["tub",0,"tub.ymin",  "84 mm"],"force":[0,"-100 N",0],"hand":false,"button":"Pull it away"},
+   {"t":"3 s","for":"1 s","push":["tub","tub.xmin","-110 mm","84 mm"],"force":["100 N",0,0],"hand":false,"button":"Push it sideways"}]}]}

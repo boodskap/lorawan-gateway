@@ -1,0 +1,16 @@
+partdown 3
+part "Fitting" {
+  bought
+  mass 8 g
+  color "#b9a25a"
+  param d = 6.2 mm in 5..14 mm "Thread"
+  param head = 9 mm in 7..18 mm "Head"
+  param drop = 9 mm in 4..20 mm "Below the case"
+  sketch head_plan on xy { outline = ngon(6, across: head) }
+  nut = extrude(head_plan, 3 mm, down: true)
+  sketch low_plan on nut.end { outline = circle(d: d) }
+  low = extrude(low_plan, drop)
+  sketch stem_plan on xy { outline = circle(d: d) }
+  stem = extrude(stem_plan, 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

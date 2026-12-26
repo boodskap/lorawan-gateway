@@ -1,0 +1,13 @@
+partdown 3
+part "4G board" {
+  bought
+  mass 25 g
+  color "#2a4f8f"
+  designation "A7672S board with 5 V supply"
+  // rough: sizes differ between sellers, so the tray has a grid of holes
+  sketch plan on xy { outline = rect(45 mm, 32 mm, corner: 2 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch chip_plan on board.top { chip = rect(24 mm, 22 mm) }
+  chip = extrude(chip_plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

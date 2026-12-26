@@ -1,0 +1,11 @@
+partdown 3
+part "Battery" {
+  bought
+  mass 900 g
+  color "#3f6fa8"
+  designation "LiFePO4 12.8 V 6 Ah with protection, 151 x 65 x 94 mm"
+  // rough: the usual size of a 12 V 7 Ah brick; bare packs are smaller and get foam
+  sketch plan on xy { outline = rect(151 mm, 94 mm, corner: 4 mm) }
+  block = extrude(plan, 65 mm)
+  frame seat = place(block.bottom, at: [0, 0])
+}

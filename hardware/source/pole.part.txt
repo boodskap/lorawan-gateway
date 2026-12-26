@@ -1,0 +1,10 @@
+partdown 3
+part "Pole" {
+  bought
+  mass 2 kg
+  color "#aab0b5"
+  param d = 48 mm in 33..60 mm "Pole"
+  sketch plan on xy { outline = circle(d: d) - circle(d: d - 6 mm) }
+  tube = extrude(plan, 380 mm)
+  frame seat = place(origin: [0, 0, 105 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

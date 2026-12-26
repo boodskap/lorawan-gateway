@@ -1,0 +1,270 @@
+{
+ "model": "model.json",
+ "out": ".",
+ "looks": {
+  "tub": "white",
+  "lid": "white",
+  "tray": "teal",
+  "holder_*": "teal",
+  "battery": "blue",
+  "main_board": "pcb",
+  "radio_card": "chip",
+  "lte_board": "#2a4f8f",
+  "charger_board": "#7a2f33",
+  "gland_*": "dark",
+  "antenna_socket": "gold",
+  "air_valve": "dark",
+  "pole": "steel",
+  "band_*": "steel",
+  "screws": "steel"
+ },
+ "cutaway": {
+  "view": [
+   0.22,
+   -1,
+   0.1
+  ],
+  "cut": [
+   "lid",
+   "tub"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": -104,
+   "remove": "-"
+  },
+  "hide": [
+   "screws",
+   "pole"
+  ],
+  "labels": {
+   "tub": [
+    "Case body",
+    "printed, light color",
+    "l"
+   ],
+   "battery": [
+    "Battery, 12.8 V 6 Ah",
+    "iron phosphate",
+    "l"
+   ],
+   "main_board": [
+    "Main board",
+    "ESP32-S3 with Wi-Fi",
+    "l"
+   ],
+   "radio_card": [
+    "Radio card, SX1302",
+    "eight channels at once",
+    "l"
+   ],
+   "lte_board": [
+    "4G board",
+    "the main link",
+    "r"
+   ],
+   "charger_board": [
+    "Solar charger board",
+    "set to 14.4 V",
+    "r"
+   ],
+   "tray": [
+    "Tray",
+    "over the battery",
+    "r"
+   ],
+   "gland_panel": [
+    "Cable glands",
+    "all openings face down",
+    "r"
+   ],
+   "solar": [
+    "Solar panel, 20 W",
+    "shades the case",
+    "r"
+   ],
+   "antenna": [
+    "LoRa antenna",
+    "for the sensors",
+    "l"
+   ],
+   "pole_up": [
+    "Pole, 33 to 60 mm",
+    "steel, earthed",
+    "r"
+   ]
+  },
+  "scene": [
+   {
+    "name": "pole_up",
+    "cylinder": [
+     24,
+     300
+    ],
+    "axis": "z",
+    "at": [
+     0,
+     55.94,
+     200
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "solar",
+    "box": [
+     440,
+     350,
+     14
+    ],
+    "at": [
+     0,
+     40,
+     345
+    ],
+    "look": "#1d2f4f"
+   },
+   {
+    "name": "solar_frame",
+    "box": [
+     450,
+     360,
+     12
+    ],
+    "at": [
+     0,
+     40,
+     334
+    ],
+    "look": "metal"
+   },
+   {
+    "name": "arm",
+    "cylinder": [
+     7,
+     215
+    ],
+    "axis": "x",
+    "at": [
+     -107,
+     56,
+     215
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "antenna",
+    "cylinder": [
+     9,
+     130
+    ],
+    "axis": "z",
+    "at": [
+     -215,
+     56,
+     262
+    ],
+    "look": "white"
+   }
+  ]
+ },
+ "exploded": {
+  "axis": "-y",
+  "view": [
+   0.9,
+   -1,
+   0.4
+  ],
+  "gap": 14,
+  "hide": [
+   "pole"
+  ],
+  "rows": [
+   [
+    "lid",
+    "screws"
+   ],
+   [
+    "battery"
+   ],
+   [
+    "main_board",
+    "radio_card",
+    "lte_board",
+    "charger_board"
+   ],
+   [
+    "tray"
+   ],
+   [
+    "tub",
+    "gland_panel",
+    "gland_spare",
+    "antenna_socket",
+    "air_valve"
+   ],
+   [
+    "holder_low",
+    "holder_high",
+    "band_low",
+    "band_high"
+   ]
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed, with a seal cord"
+   ],
+   "main_board": [
+    "Main board",
+    "ESP32-S3"
+   ],
+   "radio_card": [
+    "Radio card",
+    "WM1302, SPI, EU868 type"
+   ],
+   "battery": [
+    "Battery",
+    "12.8 V LiFePO4, 6 Ah"
+   ],
+   "lte_board": [
+    "4G board",
+    "A7672S type"
+   ],
+   "charger_board": [
+    "Charger board",
+    "CN3722, 14.4 V"
+   ],
+   "tray": [
+    "Tray",
+    "printed"
+   ],
+   "tub": [
+    "Case body",
+    "printed"
+   ],
+   "holder_high": [
+    "Two pole holders",
+    "printed"
+   ],
+   "band_low": [
+    "Two steel bands",
+    "hose clamps, 12 mm wide"
+   ],
+   "gland_panel": [
+    "Cable glands",
+    "M16"
+   ],
+   "screws": [
+    "Ten M3 x 12 screws",
+    "stainless"
+   ]
+  },
+  "shift": {
+   "screws": [
+    0,
+    -22,
+    0
+   ]
+  }
+ }
+}

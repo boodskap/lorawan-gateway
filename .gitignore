@@ -1,0 +1,10 @@
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+*.pem
+__pycache__/
+hardware/pcb/build/
+hardware/pcb/draft/
+hardware/pcb/*-backups/
+*.kicad_prl

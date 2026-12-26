@@ -1,0 +1,13 @@
+partdown 3
+part "Cable gland M16" {
+  bought
+  mass 12 g
+  color "#3a3d42"
+  sketch flange_plan on xy { outline = ngon(6, across: 21 mm) }
+  flange = extrude(flange_plan, 6 mm, down: true)
+  sketch dome_plan on flange.end { outline = circle(d: 18 mm) }
+  dome = extrude(dome_plan, 14 mm)
+  sketch stem_plan on xy { outline = circle(d: 15.6 mm) }
+  stem = extrude(stem_plan, 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

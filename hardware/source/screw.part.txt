@@ -1,0 +1,12 @@
+partdown 3
+part "Lid screw" {
+  bought
+  color "#c9ccd0"
+  material "304 stainless"
+  designation "M3 x 12 pan head, stainless"
+  sketch head_plan on xy { outline = circle(d: 5.6 mm) }
+  head = extrude(head_plan, 2.2 mm)
+  sketch stem_plan on xy { outline = circle(d: 3 mm) }
+  stem = extrude(stem_plan, 12 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

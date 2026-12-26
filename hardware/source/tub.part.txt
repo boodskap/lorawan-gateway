@@ -1,0 +1,80 @@
+partdown 3
+part "Case body" {
+  material "ASA"
+  color "#e9e6df"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param in_w = 188 mm in 180..200 mm "Inside width"
+  param in_h = 169 mm in 160..190 mm "Inside height"
+  param in_d = 110 mm in 100..120 mm "Inside depth"
+  param back = 9 mm in 8..12 mm "Back wall"
+  param wall = 3.5 mm in 3..5 mm "Side walls"
+  param rim = 12 mm in 11..14 mm "Rim width, from the inside"
+  param rim_t = 8 mm in 7..12 mm "Rim thickness"
+  let mid_z = in_h / 2
+  let front_y = back + in_d
+
+  // The box, printed with its back on the bed
+  sketch box_plan on xz { outline = rect(in_w + 2 * wall, in_h + 2 * wall, center: [0, mid_z], corner: 7 mm + wall) }
+  box = extrude(box_plan, front_y)
+
+  // Rim for the seal and the lid's screws; the slope under it prints without supports
+  sketch slope_low on xz(front_y - rim_t - rim + wall) { outline = rect(in_w + 2 * wall, in_h + 2 * wall, center: [0, mid_z], corner: 7 mm + wall) }
+  sketch slope_high on xz(front_y - rim_t) { outline = rect(in_w + 2 * rim, in_h + 2 * rim, center: [0, mid_z], corner: 7 mm + rim) }
+  slope = loft([slope_low, slope_high])
+  rim_block = extrude(slope_high, rim_t)
+
+  // The inside
+  sketch inside_plan on xz(front_y) { outline = rect(in_w, in_h, center: [0, mid_z], corner: 7 mm) }
+  inside = cut(inside_plan, depth: in_d)
+
+  // why: this round carries the case's weight from the walls into the back for years
+  inner_round = fillet(edges(inside.floor, inside.walls), 8 mm)
+
+  // Holders for the tray's four screws
+  let tray_screws = [[-84 mm, 162 mm], [84 mm, 162 mm], [20 mm, 81 mm], [84 mm, 81 mm]]
+  sketch tray_posts_plan on xz(back - 1 mm) { posts = repeat(circle(d: 9 mm), at: tray_screws) }
+  tray_posts = extrude(tray_posts_plan, 11 mm)
+  tray_inserts = hole(tray_posts.end.near([20 mm, 0 - back - 10 mm, 81 mm]), at: tray_screws, d: 4 mm, depth: 9 mm)
+
+  // Thicker places inside the back wall, so that the pole holders' threads don't go through it
+  let holder_screws = [[-38 mm, 22 mm], [38 mm, 22 mm], [-38 mm, 140 mm], [38 mm, 140 mm]]
+  sketch holder_posts_plan on xz(back - 1 mm) { posts = repeat(circle(d: 14 mm), at: holder_screws) }
+  holder_posts = extrude(holder_posts_plan, 5 mm)
+  holder_inserts = hole(box.start, at: [[38 mm, 22 mm], [-38 mm, 22 mm], [38 mm, 140 mm], [-38 mm, 140 mm]], d: 5.6 mm, depth: 9 mm)
+
+  // Keeps the battery out of the cable channel
+  // why: it rises at 45 degrees from the back, so that it needs no support and adds no sharp corner there
+  sketch divider_plan on yz(61.5 mm) { rib = polygon([[-back - 8 mm, -1 mm], [-back - 8 mm, 1 mm], [-back - 32 mm, 25 mm], [-back - in_d + 10 mm, 25 mm], [-back - in_d + 10 mm, -1 mm]]) }
+  divider = extrude(divider_plan, 3 mm, both: true)
+
+  // The battery stands on a step, so that any water collects beside it, in the cable channel
+  // why: a solid step, not ribs, because the floor carries the battery for years
+  sketch step_plan on xz(back - 1 mm) { step = rect(155 mm, 5 mm, center: [-17 mm, 0.5 mm]) }
+  step = extrude(step_plan, in_d - 9 mm)
+
+  // Ledges that carry the tray's shelf at both ends
+  sketch ledge_plan on xz(back - 1 mm) { ledges = repeat(rect(6 mm, 2.5 mm), at: [[-in_w / 2 + 2 mm, 69.7 mm], [in_w / 2 - 2 mm, 69.7 mm]]) }
+  ledges = extrude(ledge_plan, in_d - 14 mm)
+
+  // Underneath: two cable glands M16, the antenna's socket, an air valve M12
+  sketch gland_plan on xy(5 mm) {
+    glands = repeat(circle(d: 16.3 mm), at: [[78.5 mm, -28 mm], [78.5 mm, -52 mm]])
+    antenna = circle(d: 6.6 mm, center: [78.5 mm, -70.5 mm])
+    air = circle(d: 12.3 mm, center: [78.5 mm, -85 mm])
+  }
+  bottom_holes = cut(gland_plan, depth: 12 mm)
+
+  // Brass threads for the lid's ten screws
+  let ds = 8 mm
+  let cx = in_w / 2 - 7 mm + 15 mm * cos(45 deg)
+  let cz = in_h / 2 - 7 mm + 15 mm * cos(45 deg)
+  lid_inserts = hole(rim_block.end, at: [[-cx, mid_z - cz], [cx, mid_z - cz], [-cx, mid_z + cz], [cx, mid_z + cz], [-in_w / 2 - ds, mid_z], [in_w / 2 + ds, mid_z], [-33 mm, -ds], [33 mm, -ds], [-33 mm, in_h + ds], [33 mm, in_h + ds]], d: 4 mm, depth: 7 mm)
+  frame print_bed = place(box.start, at: [0, mid_z])
+  frame lid_seat = place(origin: [0, -front_y, mid_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame tray_seat = place(origin: [0, -back - 10 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame holder_low = place(origin: [0, 0, 22 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame holder_high = place(origin: [0, 0, 140 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

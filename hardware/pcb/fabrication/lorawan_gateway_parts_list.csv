@@ -1,0 +1,32 @@
+Comment,Designator,Footprint,Manufacturer part or type,Description,Qty,LCSC part (choose and check),Fitted by
+100nF,"C1,C6,C9,C10,C13",C_0805_2012Metric,100nF X7R 16 V 0805,"Ceramic capacitor 100nF, X7R 16 V, 0805",5,,board maker or by hand
+10uF,"C2,C3",C_1206_3216Metric,10uF X7R 35 V 1206,"Ceramic capacitor 10uF, X7R 35 V, 1206",2,,board maker or by hand
+22uF,"C4,C5,C7,C8,C12",C_1206_3216Metric,22uF X5R 10 V 1206,"Ceramic capacitor 22uF, X5R 10 V, 1206",5,,board maker or by hand
+470uF 16V,C11,CP_Radial_D10.0mm_P5.00mm,"470uF 16V, 10 mm wide, 5 mm pins","Electrolytic capacitor 470 uF 16 V, low ESR, 105 C",1,,board maker or by hand
+1uF,C14,C_0805_2012Metric,1uF X7R 16 V 0805,"Ceramic capacitor 1uF, X7R 16 V, 0805",1,,board maker or by hand
+10V,D1,D_SOD-123,BZT52C10,"Zener diode 10 V, SOD-123",1,,board maker or by hand
+SMAJ18A,D2,D_SMA,SMAJ18A,"Surge diode 18 V, one direction, SMA",1,,board maker or by hand
+green,D3,LED_0805_2012Metric,LED green 0805,"Light, 0805",1,,board maker or by hand
+3 A mini blade,F1,Fuseholder_Blade_Mini_Keystone_3568,"Keystone 3568, fuse 3 A","Holder for a car fuse, mini size, with a 3 A fuse",1,,board maker or by hand
+BATTERY 12V,J1,JST_VH_2pin,B2P-VH,"JST VH socket, 2 pins",1,,by hand
+SOLAR CHARGER,J2,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,B2B-XH-A,"JST XH socket, 2 pins, upright",1,,by hand
+2nd CHARGER,J3,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,B2B-XH-A,"JST XH socket, 2 pins, upright",1,,by hand
+4G BOARD,J4,JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,B6B-XH-A,"JST XH socket, 6 pins, upright",1,,by hand
+USB-C,J5,USB_C_edge,TYPE-C-31-M-12,USB-C socket,1,,by hand
+SX1302 card,J6,LoRaWAN_card_miniPCIe,"Mini-PCIe socket 52 pins, 4.0 mm high","Mini-PCIe socket for the bought radio card (WM1302 SPI, EU868 type)",1,,by hand
+SPARE,J7,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,B4B-XH-A,"JST XH socket, 4 pins, upright",1,,by hand
+AO3401A,"Q1,Q2,Q4",SOT-23,AO3401A,P-channel MOSFET 30 V,3,,board maker or by hand
+2N7002,"Q3,Q5,Q6",SOT-23,2N7002,N-channel MOSFET,3,,board maker or by hand
+100k,"R1,R4,R6,R11,R13,R15,R18",R_0805_2012Metric,100k 1% 0805,"Resistor 100k, 0805",7,,board maker or by hand
+1M,R2,R_0805_2012Metric,1M 1% 0805,"Resistor 1M, 0805",1,,board maker or by hand
+220k,R3,R_0805_2012Metric,220k 1% 0805,"Resistor 220k, 0805",1,,board maker or by hand
+10k,"R5,R7,R8,R14,R19,R20",R_0805_2012Metric,10k 1% 0805,"Resistor 10k, 0805",6,,board maker or by hand
+4.7k,"R9,R10",R_0805_2012Metric,4.7k 1% 0805,"Resistor 4.7k, 0805",2,,board maker or by hand
+33,R12,R_0805_2012Metric,33 1% 0805,"Resistor 33, 0805",1,,board maker or by hand
+1k,"R16,R17,R21",R_0805_2012Metric,1k 1% 0805,"Resistor 1k, 0805",3,,board maker or by hand
+5.1k,"R22,R23",R_0805_2012Metric,5.1k 1% 0805,"Resistor 5.1k, 0805",2,,board maker or by hand
+SET-UP,SW1,SW_SPST_TL3342,TL3342,Push button 5 x 5 mm,1,,board maker or by hand
+ESP32-S3-WROOM-1-N16R8,U1,ESP32-S3-WROOM-1_0.3mm,ESP32-S3-WROOM-1-N16R8,"Processor module, 16 MB flash, 8 MB PSRAM",1,,by hand
+3.3 V 2 A,U2,Converter_DCDC_RECOM_R-78B-2.0_THT,R-78B3.3-2.0,"Switching regulator 3.3 V 2 A, 3 pins",1,,board maker or by hand
+5 V 2 A,U3,Converter_DCDC_RECOM_R-78B-2.0_THT,R-78B5.0-2.0,"Switching regulator 5 V 2 A, 3 pins",1,,board maker or by hand
+USBLC6-2SC6,U4,SOT-23-6,USBLC6-2SC6,Surge protection for USB,1,,board maker or by hand
